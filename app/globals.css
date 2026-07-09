@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-white: #ffffff;
+  --color-page: rgb(245, 245, 245);
+  --color-body: rgb(102, 97, 97);
+  --color-ink: rgb(10, 10, 10);
+  --color-accent-blue: rgb(0, 72, 249);
+  --color-accent: rgb(249, 69, 45);
+  --color-hairline: rgba(102, 97, 97, 0.12);
+  --color-dark-panel: rgba(0, 0, 0, 0.68);
+
+  --font-sans: var(--font-inter);
+
+  --breakpoint-phone: 390px;
+  --breakpoint-tablet: 810px;
+  --breakpoint-desktop: 1200px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ---------- Fluid type scale (section 3 of REBUILD_PROMPT.md) ---------- */
+/* clamp(mobile, fluid-between, desktop) — interpolates smoothly across the
+   three breakpoints called out in the spec instead of hard-snapping. */
+
+.text-display {
+  font-size: clamp(45px, 12.2vw - 2.7px, 144px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.text-h2 {
+  font-size: clamp(38px, 5.8vw + 15.4px, 85px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.text-h3 {
+  font-size: clamp(36px, 2.47vw + 26.4px, 56px);
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.text-h3b {
+  font-size: clamp(36px, 3.46vw + 22.5px, 64px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--color-body);
+}
+
+.text-h4 {
+  font-size: clamp(24px, 1.48vw + 18.2px, 36px);
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.text-h4b {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #fff;
+}
+
+.text-h5 {
+  font-size: clamp(20px, 0.49vw + 18.1px, 24px);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.text-body-20 {
+  font-size: 20px;
+  line-height: 1.7;
+}
+.text-body-18 {
+  font-size: 18px;
+  line-height: 1.7;
+}
+.text-body-16 {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.text-body-14 {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.container-1200 {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 30px;
+}
+
+/* Ticker marquee */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Reveal from "@/components/Reveal";
+import { workPosts } from "@/lib/content";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return workPosts.map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = workPosts.find((p) => p.slug === slug);
+  return { title: post ? `${post.title} — Sareef Miya` : "Work — Sareef Miya" };
+}
+
+export default async function WorkDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const post = workPosts.find((p) => p.slug === slug);
+  if (!post) notFound();
+
+  return (
+    <div className="pt-[140px]">
+      <div className="container-1200 pb-10">
+        <Link href="/work" data-cursor-hover className="text-body-14 text-body hover:text-ink">
+          &larr; Back to work
+        </Link>
+        <Reveal className="mt-4 flex flex-wrap items-baseline gap-4">
+          <span className="text-body-14 text-body">{post.number}</span>
+          <h1 className="text-display">{post.title}</h1>
+        </Reveal>
+        <p className="text-body-14 mt-2 uppercase tracking-wide text-body">
+          {post.category}
+        </p>
+      </div>
+
+      <Reveal delay={0.1} className="container-1200 pb-16">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-ink">
+          <Image
+            src={post.image}
+            alt={post.title}
+            fill
+            sizes="1200px"
+            className="object-cover"
+          />
+        </div>
+      </Reveal>
+
+      <div className="container-1200 pb-16 md:pb-24">
+        <p className="text-body-20 max-w-2xl text-body">{post.paragraph}</p>
+      </div>
+    </div>
+  );
+}
