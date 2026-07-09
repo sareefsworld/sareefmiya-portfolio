@@ -11,9 +11,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sareefmiya-portfolio.vercel.app"),
   title: "Sareef Miya — Social Media Manager & Content Creator",
   description:
     "Creating visual narratives that speak to the heart of brands. Social media manager, content creator and website designer based in the UAE.",
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
