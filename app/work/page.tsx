@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import WorkCard from "@/components/WorkCard";
+import WebProjectCard from "@/components/WebProjectCard";
 import Reveal from "@/components/Reveal";
-import { workPosts } from "@/lib/content";
+import { workPosts, webProjects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Work — Sareef Miya",
@@ -23,6 +24,15 @@ export default function WorkPage() {
         <div className="flex flex-wrap gap-4">
           {workPosts.map((post, i) => (
             <WorkCard key={post.slug} post={post} index={i} />
+          ))}
+        </div>
+
+        <Reveal className="text-h3 mt-16 mb-8 md:mt-24">
+          Websites I&apos;ve Built
+        </Reveal>
+        <div className="flex flex-wrap gap-4">
+          {webProjects.map((project, i) => (
+            <WebProjectCard key={project.slug} project={project} index={i} />
           ))}
         </div>
       </div>

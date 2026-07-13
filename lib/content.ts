@@ -12,10 +12,8 @@ export type WorkPost = {
   paragraph: string;
 };
 
-// 4 real project images are available. The original spec called for 8 —
-// rather than inventing 4 fake client projects, this ships with the 4 real
-// ones. Add more entries here (with real images in /public/images) to grow
-// the grid.
+// Only real, verified projects — no invented client work. Add more entries
+// here (with real images in /public/images) to grow the grid.
 export const workPosts: WorkPost[] = [
   {
     slug: "aventro-sneakers",
@@ -56,6 +54,30 @@ export const workPosts: WorkPost[] = [
     size: "wide",
     paragraph:
       "Splash-heavy social creative for a new menu variant — motion-styled food photography built for thumb-stopping feed placement.",
+  },
+];
+
+export type WebProject = {
+  slug: string;
+  title: string;
+  image: string;
+  url: string;
+};
+
+// Live websites built end-to-end. Shown side by side with a "Visit Site"
+// button instead of the case-study card treatment above.
+export const webProjects: WebProject[] = [
+  {
+    slug: "akabare-thakali-restaurant",
+    title: "Akabare Thakali Restaurant",
+    image: "/images/project-webwork-akabare-thakali.png",
+    url: "https://akabare-thakali-restaurant.vercel.app/",
+  },
+  {
+    slug: "ishowcat",
+    title: "IShowCat",
+    image: "/images/project-webwork-ishowcat.png",
+    url: "https://ishowcat-site.vercel.app/",
   },
 ];
 
