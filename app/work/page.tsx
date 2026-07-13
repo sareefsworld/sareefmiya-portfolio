@@ -35,6 +35,9 @@ export default function WorkPage() {
             <WebProjectCard key={project.slug} project={project} index={i} />
           ))}
         </div>
+        <Reveal className="text-body-14 mt-4 text-body">
+          This portfolio site was also designed &amp; built by me.
+        </Reveal>
       </div>
     </div>
   );
