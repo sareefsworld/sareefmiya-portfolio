@@ -79,6 +79,12 @@ export const webProjects: WebProject[] = [
     image: "/images/project-webwork-ishowcat.png",
     url: "https://ishowcat-site.vercel.app/",
   },
+  {
+    slug: "llm-council",
+    title: "LLM Council",
+    image: "/images/project-webwork-llm-council-v2.png",
+    url: "https://llm-council-nu-tan.vercel.app/",
+  },
 ];
 
 export type BlogPost = {
