@@ -11,7 +11,7 @@ export default function NotFound() {
       <Link
         href="/"
         data-cursor-hover
-        className="text-body-16 rounded-full bg-ink px-8 py-4 text-white transition hover:bg-accent"
+        className="text-body-16 rounded-full bg-panel px-8 py-4 text-white transition hover:bg-accent"
       >
         Back to home
       </Link>

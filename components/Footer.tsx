@@ -9,7 +9,7 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
+    <footer className="bg-panel text-white">
       <div className="container-1200 py-20">
         <p className="text-display leading-none text-white/90">Sareef</p>
 

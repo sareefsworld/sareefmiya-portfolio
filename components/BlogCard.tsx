@@ -7,7 +7,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
     <Link
       href={`/blog/${post.slug}`}
       data-cursor-hover
-      className="group block overflow-hidden rounded-2xl bg-white"
+      className="group block overflow-hidden rounded-2xl bg-surface"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-page">
         {post.image && (

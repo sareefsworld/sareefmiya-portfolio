@@ -35,7 +35,7 @@ export default function AboutPage() {
           <Link
             href="/contact"
             data-cursor-hover
-            className="text-body-16 mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-8 py-4 text-white transition hover:bg-accent"
+            className="text-body-16 mt-8 inline-flex items-center gap-2 rounded-full bg-panel px-8 py-4 text-white transition hover:bg-accent"
           >
             Get in touch
           </Link>
@@ -44,7 +44,7 @@ export default function AboutPage() {
         <Reveal
           variants={fromRight}
           delay={0.15}
-          className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl bg-white"
+          className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl bg-surface"
         >
           <Image
             src="/images/about-photo.png"

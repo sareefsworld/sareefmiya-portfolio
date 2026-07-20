@@ -20,7 +20,7 @@ export default function Showreel() {
           target="_blank"
           rel="noopener noreferrer"
           data-cursor-hover
-          className="group relative block aspect-video w-full overflow-hidden rounded-[24px] bg-ink md:rounded-[32px]"
+          className="group relative block aspect-video w-full overflow-hidden rounded-[24px] bg-panel md:rounded-[32px]"
         >
           {isInView && (
             <video

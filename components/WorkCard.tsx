@@ -29,7 +29,7 @@ export default function WorkCard({
       <Link
         href={`/work/${post.slug}`}
         data-cursor-hover
-        className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-ink"
+        className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-panel"
       >
         <Image
           src={post.image}

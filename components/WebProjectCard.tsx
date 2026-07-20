@@ -26,7 +26,7 @@ export default function WebProjectCard({
         target="_blank"
         rel="noopener noreferrer"
         data-cursor-hover
-        className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-ink"
+        className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-panel"
       >
         <Image
           src={project.image}
@@ -36,7 +36,7 @@ export default function WebProjectCard({
           className="object-contain object-top transition duration-500 md:group-hover:scale-105 md:group-hover:blur-[2px] md:group-hover:brightness-75"
         />
         <div className="absolute inset-0 hidden items-center justify-center opacity-0 transition duration-300 md:flex md:group-hover:opacity-100">
-          <span className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-body-14 font-medium text-ink">
+          <span className="inline-flex items-center justify-center rounded-full bg-surface px-6 py-3 text-body-14 font-medium text-ink">
             Visit Site
           </span>
         </div>
@@ -47,7 +47,7 @@ export default function WebProjectCard({
           target="_blank"
           rel="noopener noreferrer"
           data-cursor-hover
-          className="inline-flex flex-none items-center justify-center rounded-full bg-ink px-6 py-3 text-body-14 font-medium text-white transition hover:bg-accent md:hidden"
+          className="inline-flex flex-none items-center justify-center rounded-full bg-panel px-6 py-3 text-body-14 font-medium text-white transition hover:bg-accent md:hidden"
         >
           Visit Site
         </a>

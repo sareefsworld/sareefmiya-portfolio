@@ -40,14 +40,14 @@ export default function Preloader() {
             >
               {/* top half — opens upward */}
               <motion.div
-                className="absolute inset-x-0 top-0 h-1/2 bg-white"
+                className="absolute inset-x-0 top-0 h-1/2 bg-surface"
                 initial={{ y: 0 }}
                 animate={{ y: "-100%" }}
                 transition={{ duration: DURATION, delay: panel.delay, ease: EASE }}
               />
               {/* bottom half — opens downward, mirrored */}
               <motion.div
-                className="absolute inset-x-0 bottom-0 h-1/2 bg-white"
+                className="absolute inset-x-0 bottom-0 h-1/2 bg-surface"
                 initial={{ y: 0 }}
                 animate={{ y: "100%" }}
                 transition={{ duration: DURATION, delay: panel.delay, ease: EASE }}

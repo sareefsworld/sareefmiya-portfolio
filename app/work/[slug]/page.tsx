@@ -38,7 +38,7 @@ export default async function WorkDetailPage({ params }: Props) {
       </div>
 
       <Reveal delay={0.1} className="container-1200 pb-16">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-ink">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-panel">
           <Image
             src={post.image}
             alt={post.title}

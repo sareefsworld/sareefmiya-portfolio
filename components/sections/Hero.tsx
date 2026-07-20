@@ -40,7 +40,7 @@ export default function Hero() {
     <section
       ref={ref}
       id="home"
-      className="relative flex flex-col overflow-hidden bg-white px-[30px] pt-[112px] text-ink md:pt-[84px] lg:landscape:h-screen lg:landscape:min-h-[640px] lg:landscape:pb-[24px]"
+      className="relative flex flex-col overflow-hidden bg-surface px-[30px] pt-[112px] text-ink md:pt-[84px] lg:landscape:h-screen lg:landscape:min-h-[640px] lg:landscape:pb-[24px]"
     >
       <Preloader />
 
