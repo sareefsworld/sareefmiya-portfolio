@@ -34,7 +34,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <InlineScript html={`(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.setAttribute("data-theme","dark")}catch(e){}})()`} />
+        <InlineScript html={`(function(){try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}})()`} />
       </head>
       <body className="flex min-h-screen flex-col antialiased">
         <Navbar />
