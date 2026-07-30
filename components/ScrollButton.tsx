@@ -14,10 +14,16 @@ export default function ScrollButton({
       onClick={() =>
         document.querySelector(target)?.scrollIntoView({ behavior: "smooth" })
       }
-      className="inline-flex items-center gap-2 text-body-14 font-medium uppercase tracking-wide text-ink transition hover:text-accent"
+      className="group inline-flex items-center gap-2 text-body-14 font-medium uppercase tracking-wide text-ink transition hover:text-accent"
     >
       {children}
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="translate-y-px">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 16 16"
+        fill="none"
+        className="translate-y-px transition-transform duration-300 group-hover:translate-y-1"
+      >
         <path
           stroke="currentColor"
           strokeLinecap="round"

@@ -14,7 +14,7 @@ export default function StatusBar() {
           target="_blank"
           rel="noopener noreferrer"
           data-cursor-hover
-          className="hidden text-body sm:inline hover:text-ink"
+          className="hidden text-body transition sm:inline hover:text-ink hover:underline hover:underline-offset-4"
         >
           @sareefz.17
         </a>

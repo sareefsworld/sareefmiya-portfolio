@@ -35,7 +35,7 @@ export default function AboutPage() {
           <Link
             href="/contact"
             data-cursor-hover
-            className="text-body-16 mt-8 inline-flex items-center gap-2 rounded-full bg-panel px-8 py-4 text-white transition hover:bg-accent"
+            className="text-body-16 mt-8 inline-flex items-center gap-2 rounded-full bg-panel px-8 py-4 text-white transition hover:-translate-y-0.5 hover:bg-accent hover:shadow-lg"
           >
             Get in touch
           </Link>

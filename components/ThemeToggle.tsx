@@ -14,10 +14,10 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label="Toggle dark mode"
       data-cursor-hover
-      className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-hairline text-ink transition hover:border-accent hover:text-accent"
+      className="group flex h-10 w-10 flex-none items-center justify-center rounded-full border border-hairline text-ink transition hover:border-accent hover:text-accent"
     >
       <svg
-        className="block dark:hidden"
+        className="block transition-transform duration-500 group-hover:rotate-90 dark:hidden"
         width="18"
         height="18"
         viewBox="0 0 24 24"
@@ -32,7 +32,7 @@ export default function ThemeToggle() {
         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
       </svg>
       <svg
-        className="hidden dark:block"
+        className="hidden transition-transform duration-500 group-hover:-rotate-12 dark:block"
         width="18"
         height="18"
         viewBox="0 0 24 24"

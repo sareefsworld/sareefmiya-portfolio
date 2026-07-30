@@ -25,8 +25,15 @@ export default async function WorkDetailPage({ params }: Props) {
   return (
     <div className="pt-[140px]">
       <div className="container-1200 pb-10">
-        <Link href="/work" data-cursor-hover className="text-body-14 text-body hover:text-ink">
-          &larr; Back to work
+        <Link
+          href="/work"
+          data-cursor-hover
+          className="group inline-flex items-center gap-1 text-body-14 text-body transition hover:text-ink"
+        >
+          <span className="transition-transform duration-300 group-hover:-translate-x-1">
+            &larr;
+          </span>
+          Back to work
         </Link>
         <Reveal className="mt-4 flex flex-wrap items-baseline gap-4">
           <span className="text-body-14 text-body">{post.number}</span>

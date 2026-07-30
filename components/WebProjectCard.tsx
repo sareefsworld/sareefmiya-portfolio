@@ -26,7 +26,7 @@ export default function WebProjectCard({
         target="_blank"
         rel="noopener noreferrer"
         data-cursor-hover
-        className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-panel"
+        className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-panel transition duration-500 hover:shadow-2xl"
       >
         <Image
           src={project.image}

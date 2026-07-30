@@ -19,7 +19,7 @@ export default function Footer() {
               key={link.href}
               href={link.href}
               data-cursor-hover
-              className="text-body-16 text-white/70 transition hover:text-white"
+              className="relative text-body-16 text-white/70 transition hover:text-white after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-white after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.label}
             </Link>
@@ -29,10 +29,18 @@ export default function Footer() {
         <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-8 text-body-14 text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <span>&copy; {new Date().getFullYear()} sareef. All rights reserved.</span>
           <div className="flex gap-6">
-            <Link href="/terms-conditions" data-cursor-hover className="hover:text-white">
+            <Link
+              href="/terms-conditions"
+              data-cursor-hover
+              className="transition hover:text-white hover:underline hover:underline-offset-4"
+            >
               Terms and conditions
             </Link>
-            <Link href="/privacy-policy" data-cursor-hover className="hover:text-white">
+            <Link
+              href="/privacy-policy"
+              data-cursor-hover
+              className="transition hover:text-white hover:underline hover:underline-offset-4"
+            >
               Privacy policy
             </Link>
           </div>

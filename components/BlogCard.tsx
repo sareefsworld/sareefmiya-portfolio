@@ -7,7 +7,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
     <Link
       href={`/blog/${post.slug}`}
       data-cursor-hover
-      className="group block overflow-hidden rounded-2xl bg-surface"
+      className="group block overflow-hidden rounded-2xl bg-surface transition duration-300 hover:-translate-y-1 hover:shadow-xl"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-page">
         {post.image && (
@@ -24,7 +24,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
         <span className="text-body-14 uppercase tracking-wide text-body">
           {post.category}
         </span>
-        <h3 className="text-h4 mt-1">{post.title}</h3>
+        <h3 className="text-h4 mt-1 transition group-hover:text-accent">{post.title}</h3>
         <p className="text-body-16 mt-2 text-body">{post.paragraph}</p>
       </div>
     </Link>

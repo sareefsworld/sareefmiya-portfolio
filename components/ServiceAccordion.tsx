@@ -47,13 +47,15 @@ export default function ServiceAccordion() {
             type="button"
             data-cursor-hover
             onClick={() => setOpen(open === i ? -1 : i)}
-            className="flex w-full items-center gap-6 py-7 text-left"
+            className="group flex w-full items-center gap-6 rounded-xl py-7 pl-3 text-left transition hover:bg-white/5 hover:pl-4"
           >
-            <span className="text-body-14 w-8 text-white/40">
+            <span className="text-body-14 w-8 text-white/40 transition group-hover:text-accent">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <span className="text-h4 flex-1 text-white">{service.title}</span>
-            <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/30 text-white">
+            <span className="text-h4 flex-1 text-white transition group-hover:text-accent">
+              {service.title}
+            </span>
+            <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/30 text-white transition group-hover:border-accent group-hover:text-accent">
               <motion.span
                 animate={{ rotate: open === i ? 45 : 0 }}
                 transition={{ duration: 0.25 }}
