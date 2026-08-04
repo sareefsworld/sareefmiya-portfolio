@@ -45,14 +45,14 @@ export default function AboutPage() {
         <Reveal
           variants={fromRight}
           delay={0.15}
-          className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl bg-surface"
+          className="relative mx-auto aspect-[1878/1056] w-full max-w-2xl overflow-hidden rounded-2xl bg-surface"
         >
           <Image
-            src="/images/about-photo.png"
+            src="/images/HeroImage.png"
             alt="Portrait of Sareef Miya"
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-contain object-bottom"
+            className="object-contain"
           />
         </Reveal>
       </div>
