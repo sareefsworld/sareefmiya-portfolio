@@ -9,7 +9,6 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import ThemeToggle from "@/components/ThemeToggle";
 
 const LINKS = [
   { href: "/#home", label: "Home" },
@@ -55,9 +54,10 @@ export default function Navbar() {
             href="/"
             data-cursor-hover
             tabIndex={scrolled ? -1 : 0}
-            className="text-h4 text-ink transition hover:text-accent"
+            className="flex flex-col text-[11px] font-medium uppercase leading-tight tracking-wider text-ink transition hover:text-accent"
           >
-            Sareef
+            <span className="text-[#ff0000]">Web Designer</span>
+            <span>Digital Creator</span>
           </Link>
 
           <nav className="hidden items-center gap-10 md:flex">
@@ -73,8 +73,6 @@ export default function Navbar() {
               </Link>
             ))}
           </nav>
-
-          <ThemeToggle />
         </div>
       </motion.div>
 
@@ -127,9 +125,6 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <div className="pt-2">
-                <ThemeToggle />
-              </div>
             </nav>
           </motion.div>
         )}

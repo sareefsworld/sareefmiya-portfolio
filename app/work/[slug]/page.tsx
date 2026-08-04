@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import { workPosts } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,7 +27,7 @@ export default async function WorkDetailPage({ params }: Props) {
     <div className="pt-[140px]">
       <div className="container-1200 pb-10">
         <Link
-          href="/work"
+          href="/#work"
           data-cursor-hover
           className="group inline-flex items-center gap-1 text-body-14 text-body transition hover:text-ink"
         >
@@ -45,15 +46,24 @@ export default async function WorkDetailPage({ params }: Props) {
       </div>
 
       <Reveal delay={0.1} className="container-1200 pb-16">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-panel">
-          <Image
-            src={post.image}
-            alt={post.title}
-            fill
-            sizes="1200px"
-            className="object-cover"
-          />
-        </div>
+        {post.beforeImage ? (
+          <>
+            <BeforeAfterSlider before={post.beforeImage} after={post.image} alt={post.title} />
+            <p className="text-body-14 mt-3 text-body">
+              Drag the handle to compare the early sketch with the final design.
+            </p>
+          </>
+        ) : (
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-panel">
+            <Image
+              src={post.image}
+              alt={post.title}
+              fill
+              sizes="1200px"
+              className="object-cover"
+            />
+          </div>
+        )}
       </Reveal>
 
       <div className="container-1200 pb-16 md:pb-24">

@@ -27,8 +27,9 @@ export default function AboutPage() {
           <p className="text-body-20 mt-6 max-w-lg text-body">
             My work covers the full pipeline behind a brand&apos;s presence
             online — short-form content strategy, video editing, graphic
-            design, and brand identity. I&apos;m also a vibe coder, building
-            cool, modern websites. The projects in this portfolio, from
+            design, and brand identity. I&apos;m also a web developer and
+            designer, building cool, modern websites. The projects in this
+            portfolio, from
             sneaker campaign key art to a complete coffee brand system, show
             that range in practice.
           </p>

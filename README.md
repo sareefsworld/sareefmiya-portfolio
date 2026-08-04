@@ -1,6 +1,6 @@
 # Sareef Miya — Portfolio
 
-Personal portfolio site for Sareef Miya: social media manager, content creator, and vibe coder based in the UAE. Showcases brand/social work, skills, and a contact form.
+Personal portfolio site for Sareef Miya: social media manager, content creator, and web developer & designer based in the UAE. Showcases brand/social work, skills, and a contact form.
 
 ## Tech stack
 

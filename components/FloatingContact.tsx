@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
@@ -55,10 +56,41 @@ export default function FloatingContact() {
   const orbit3 = useOrbitStyle(scrollY, 3, CONTACTS.length);
   const orbits = [orbit0, orbit1, orbit2, orbit3];
 
+  // Only show once the hero section has been scrolled past, not on load.
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    function heroBottom() {
+      const hero = document.getElementById("home");
+      return hero ? hero.offsetTop + hero.offsetHeight : 0;
+    }
+    let threshold = heroBottom();
+    function handleResize() {
+      threshold = heroBottom();
+    }
+    window.addEventListener("resize", handleResize);
+    setPastHero(scrollY.get() > threshold);
+    const unsubscribe = scrollY.on("change", (latest) => {
+      setPastHero(latest > threshold);
+    });
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      unsubscribe();
+    };
+  }, [scrollY]);
+
   return (
-    <div
+    <motion.div
       className="fixed bottom-5 right-5 z-50 md:bottom-8 md:right-8"
-      style={{ width: 56, height: CONTACTS.length * SLOT_GAP + 56 }}
+      style={{
+        width: 56,
+        height: CONTACTS.length * SLOT_GAP + 56,
+        pointerEvents: pastHero ? "auto" : "none",
+      }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: pastHero ? 1 : 0 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      aria-hidden={!pastHero}
     >
       {CONTACTS.map((contact, i) => (
         <motion.div
@@ -87,6 +119,6 @@ export default function FloatingContact() {
           </a>
         </motion.div>
       ))}
-    </div>
+    </motion.div>
   );
 }

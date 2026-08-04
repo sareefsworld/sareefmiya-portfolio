@@ -1,20 +1,15 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-/* Plain @theme (not inline) so these stay real custom-property
-   references — @theme inline bakes var() into a static literal at
-   build time, which would freeze these at their light-mode value. */
 @theme {
   --color-white: #ffffff;
-  --color-page: var(--page);
-  --color-body: var(--body);
-  --color-ink: var(--ink);
-  --color-panel: var(--panel);
-  --color-surface: var(--surface);
+  --color-page: #000000;
+  --color-body: rgb(163, 158, 158);
+  --color-ink: rgb(237, 237, 235);
+  --color-panel: #000000;
+  --color-surface: #0a0a0a;
   --color-accent-blue: rgb(0, 72, 249);
-  --color-accent: rgb(249, 69, 45);
-  --color-hairline: var(--hairline);
+  --color-accent: #ff0000;
+  --color-hairline: rgba(255, 255, 255, 0.12);
   --color-dark-panel: rgba(0, 0, 0, 0.68);
 
   --breakpoint-phone: 390px;
@@ -24,26 +19,12 @@
 
 @theme inline {
   --font-sans: var(--font-inter);
+  --font-heading: var(--font-heading-now);
+  --font-script: var(--font-moonlight);
 }
 
-[data-theme="light"] {
-  color-scheme: light;
-  --page: rgb(245, 245, 245);
-  --body: rgb(102, 97, 97);
-  --ink: rgb(10, 10, 10);
-  --panel: rgb(10, 10, 10);
-  --surface: #ffffff;
-  --hairline: rgba(102, 97, 97, 0.12);
-}
-
-[data-theme="dark"] {
+:root {
   color-scheme: dark;
-  --page: rgb(17, 17, 19);
-  --body: rgb(163, 158, 158);
-  --ink: rgb(237, 237, 235);
-  --panel: rgb(8, 8, 9);
-  --surface: rgb(30, 30, 33);
-  --hairline: rgba(255, 255, 255, 0.12);
 }
 
 html {
@@ -59,13 +40,6 @@ body {
   overflow-x: hidden;
   width: 100%;
   position: relative;
-}
-
-/* Smooth theme switch, without touching transform/opacity used by motion */
-*,
-*::before,
-*::after {
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 ::selection {

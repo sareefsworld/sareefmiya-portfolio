@@ -24,15 +24,15 @@ const SERVICES: ServiceItem[] = [
   },
   {
     title: "Business Website Development",
-    badges: ["Role: Website Designer"],
+    badges: ["Role: Web Developer & Designer"],
     detail:
-      "Design modern, responsive websites for businesses and personal brands using no-code platforms. Create user-friendly portfolio websites, landing pages, and business websites with mobile optimization, SEO best practices, and contact form integration.",
+      "Design and build modern, responsive websites for businesses and personal brands. Create user-friendly portfolio websites, landing pages, and business websites with mobile optimization, SEO best practices, and contact form integration.",
   },
   {
-    title: "Tools & AI Workflow",
-    badges: ["Creative", "Digital", "AI", "Vibe Coding", "Tools & Platforms"],
+    title: "Tools & Platforms",
+    badges: ["Creative", "Digital", "Web Development", "Tools & Platforms"],
     detail:
-      "Creative: video editing, motion graphics, color grading, graphic design, branding & thumbnail design. Digital: no-code website development, social media management, YouTube SEO, Instagram growth, content strategy. AI: ChatGPT, Claude, Gemini, Higgsfield, prompt engineering. Vibe Coding: building and shipping websites and tools using AI coding assistants like Claude Code and Cursor. Tools: Canva, CapCut, Figma, Framer, Notion.",
+      "Creative: video editing, motion graphics, color grading, graphic design, branding & thumbnail design. Digital: web development, social media management, YouTube SEO, Instagram growth, content strategy. Web Development: HTML, CSS, JavaScript, React, Next.js. Tools: Canva, CapCut, Figma, Framer, Notion.",
   },
 ];
 

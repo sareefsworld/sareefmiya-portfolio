@@ -20,11 +20,7 @@ export default function WorkCard({
       viewport={{ once: true, amount: 0.15, margin: "0px 0px -80px 0px" }}
       variants={scaleIn}
       transition={{ delay: (index % 4) * 0.2 }}
-      className={
-        post.size === "wide"
-          ? "w-full md:basis-[58%] md:grow"
-          : "w-full md:basis-[40%] md:grow"
-      }
+      className="basis-[calc(50%-8px)] grow-0 md:basis-[calc(25%-12px)]"
     >
       <Link
         href={`/work/${post.slug}`}

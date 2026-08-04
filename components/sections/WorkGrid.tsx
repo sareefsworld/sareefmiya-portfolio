@@ -10,7 +10,7 @@ export default function WorkGrid() {
       <div className="container-1200">
         <div className="mb-14 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <Reveal variants={fromLeft} className="text-h2">
-            Projects i worked
+            Projects I&apos;ve Worked On
           </Reveal>
           <Reveal variants={fromRight} delay={0.2} className="text-body-20 max-w-[300px] text-body">
             A curated collection of projects that showcase my approach to design blending creativity.

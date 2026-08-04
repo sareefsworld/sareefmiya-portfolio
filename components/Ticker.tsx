@@ -3,7 +3,6 @@ import Image from "next/image";
 const LOGOS = [
   { src: "/images/logo-canva.png", alt: "Canva" },
   { src: "/images/logo-capcut.png", alt: "CapCut" },
-  { src: "/images/logo-claude.png", alt: "Claude" },
   { src: "/images/logo-shopify.png", alt: "Shopify" },
   { src: "/images/logo-youtube.png", alt: "YouTube" },
   { src: "/images/logo-meta.png", alt: "Meta" },

@@ -1,15 +1,29 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import InlineScript from "@/components/InlineScript";
 import FloatingContact from "@/components/FloatingContact";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+});
+
+const headingNow = localFont({
+  src: "../Font/HeadingNowTrial-17Extrabold.ttf",
+  variable: "--font-heading-now",
+  weight: "700",
+  display: "swap",
+});
+
+const moonlight = localFont({
+  src: "../Font/Moonlight Regular.otf",
+  variable: "--font-moonlight",
+  weight: "400",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -28,14 +42,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable}`}
+      className={`${inter.variable} ${headingNow.variable} ${moonlight.variable}`}
       data-scroll-behavior="smooth"
-      data-theme="light"
-      suppressHydrationWarning
+      data-theme="dark"
     >
-      <head>
-        <InlineScript html={`(function(){try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}})()`} />
-      </head>
       <body className="flex min-h-screen flex-col antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>

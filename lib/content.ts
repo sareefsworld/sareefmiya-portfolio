@@ -8,7 +8,7 @@ export type WorkPost = {
   number: string;
   category: string;
   image: string;
-  size: "wide" | "narrow";
+  beforeImage?: string;
   paragraph: string;
 };
 
@@ -20,8 +20,8 @@ export const workPosts: WorkPost[] = [
     title: "Aventro",
     number: "01",
     category: "Brand Campaign",
-    image: "/images/project-aventro-sneakers.png",
-    size: "wide",
+    image: "/images/2.png",
+    beforeImage: "/images/Aventro St.png",
     paragraph:
       "Key art for Aventro's premium urban sneaker collection — typography-led layout, warm neutral palette, product-first composition.",
   },
@@ -30,8 +30,8 @@ export const workPosts: WorkPost[] = [
     title: "Subway Burger",
     number: "02",
     category: "Promo Design",
-    image: "/images/project-subway-burger.png",
-    size: "narrow",
+    image: "/images/1.png",
+    beforeImage: "/images/Subway Burger St.png",
     paragraph:
       "Bold, high-contrast promo poster for a burger launch — built to stop the scroll on social feeds and delivery app banners alike.",
   },
@@ -40,8 +40,8 @@ export const workPosts: WorkPost[] = [
     title: "Drip Coffee",
     number: "03",
     category: "Brand Identity",
-    image: "/images/project-drip-coffee.png",
-    size: "narrow",
+    image: "/images/4.png",
+    beforeImage: "/images/Drip Coffee St.png",
     paragraph:
       "Full brand system for Drip Specialty Coffee — packaging, mascot, cup sleeves, and origin-story storytelling across formats.",
   },
@@ -50,8 +50,8 @@ export const workPosts: WorkPost[] = [
     title: "Delicious",
     number: "04",
     category: "Social Creative",
-    image: "/images/project-delicious-food.png",
-    size: "wide",
+    image: "/images/3.png",
+    beforeImage: "/images/Delicious St.png",
     paragraph:
       "Splash-heavy social creative for a new menu variant — motion-styled food photography built for thumb-stopping feed placement.",
   },
@@ -70,32 +70,19 @@ export const webProjects: WebProject[] = [
   {
     slug: "akabare-thakali-restaurant",
     title: "Akabare Thakali Restaurant",
-    image: "/images/project-webwork-akabare-thakali.png",
+    image: "/images/ereger.png",
     url: "https://akabare-thakali-restaurant.vercel.app/",
   },
   {
     slug: "ishowcat",
     title: "IShowCat",
-    image: "/images/project-webwork-ishowcat.png",
+    image: "/images/efwfwe.png",
     url: "https://ishowcat-site.vercel.app/",
   },
   {
     slug: "llm-council",
     title: "LLM Council",
-    image: "/images/project-webwork-llm-council-v2.png",
+    image: "/images/segwgr.png",
     url: "https://llm-council-nu-tan.vercel.app/",
   },
 ];
-
-export type BlogPost = {
-  slug: string;
-  title: string;
-  category: string;
-  paragraph: string;
-  image?: string;
-};
-
-// No real blog content exists yet for this site. Rather than inventing
-// posts, this ships empty — the /blog page renders an honest empty state.
-// Add entries here once real posts exist.
-export const blogPosts: BlogPost[] = [];

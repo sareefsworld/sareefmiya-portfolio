@@ -19,7 +19,7 @@ export default function WebProjectCard({
       viewport={{ once: true, amount: 0.15, margin: "0px 0px -80px 0px" }}
       variants={scaleIn}
       transition={{ delay: (index % 4) * 0.2 }}
-      className="w-full md:basis-[calc(50%-8px)] md:grow-0"
+      className="basis-[calc(50%-8px)] grow-0 md:basis-[calc(33.333%-11px)]"
     >
       <a
         href={project.url}
