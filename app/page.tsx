@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import StatusBar from "@/components/sections/StatusBar";
 import WorkGrid from "@/components/sections/WorkGrid";
@@ -7,6 +8,14 @@ import Skills from "@/components/sections/Skills";
 import Showreel from "@/components/sections/Showreel";
 import Honors from "@/components/sections/Honors";
 import Contact from "@/components/sections/Contact";
+
+export const metadata: Metadata = {
+  description:
+    "Sareef Miya — social media manager, content creator, graphic designer, and web developer based in the UAE. 3+ years growing 186K+ YouTube and 306K+ Instagram audiences.",
+  alternates: {
+    canonical: "https://sareefmiya.com",
+  },
+};
 
 export default function Home() {
   return (

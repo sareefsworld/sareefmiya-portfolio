@@ -4,10 +4,20 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { fromLeft, fromRight } from "@/lib/motion";
 
+const description =
+  "Social media manager, content creator, graphic designer and web developer based in the UAE — 3+ years managing high-growth YouTube and Instagram accounts.";
+
 export const metadata: Metadata = {
-  title: "About — Sareef Miya",
-  description:
-    "Social media manager and content creator based in the UAE, managing high-growth YouTube and Instagram accounts.",
+  title: "About",
+  description,
+  alternates: { canonical: "https://sareefmiya.com/about" },
+  openGraph: {
+    title: "About — Sareef Miya",
+    description,
+    url: "https://sareefmiya.com/about",
+    siteName: "Sareef Miya",
+    type: "profile",
+  },
 };
 
 export default function AboutPage() {

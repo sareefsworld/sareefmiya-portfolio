@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Terms & Conditions — Sareef Miya" };
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  alternates: { canonical: "https://sareefmiya.com/terms-conditions" },
+};
 
 export default function TermsConditionsPage() {
   return (

@@ -15,7 +15,21 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = workPosts.find((p) => p.slug === slug);
-  return { title: post ? `${post.title} — Sareef Miya` : "Work — Sareef Miya" };
+  if (!post) return { title: "Work" };
+
+  return {
+    title: post.title,
+    description: post.paragraph,
+    alternates: { canonical: `https://sareefmiya.com/work/${post.slug}` },
+    openGraph: {
+      title: `${post.title} — Sareef Miya`,
+      description: post.paragraph,
+      url: `https://sareefmiya.com/work/${post.slug}`,
+      siteName: "Sareef Miya",
+      type: "article",
+      images: [{ url: post.image }],
+    },
+  };
 }
 
 export default async function WorkDetailPage({ params }: Props) {

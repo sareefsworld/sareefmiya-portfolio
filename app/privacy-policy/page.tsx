@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Privacy Policy — Sareef Miya" };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  alternates: { canonical: "https://sareefmiya.com/privacy-policy" },
+};
 
 export default function PrivacyPolicyPage() {
   return (

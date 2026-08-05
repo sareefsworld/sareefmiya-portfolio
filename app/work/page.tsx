@@ -4,9 +4,20 @@ import WebProjectCard from "@/components/WebProjectCard";
 import Reveal from "@/components/Reveal";
 import { workPosts, webProjects } from "@/lib/content";
 
+const description =
+  "Branding, content design, and web development projects by Sareef Miya — brand identity, social creative, and full websites built end-to-end.";
+
 export const metadata: Metadata = {
-  title: "Work — Sareef Miya",
-  description: "Selected branding and content design projects by Sareef Miya.",
+  title: "Work",
+  description,
+  alternates: { canonical: "https://sareefmiya.com/work" },
+  openGraph: {
+    title: "Work — Sareef Miya",
+    description,
+    url: "https://sareefmiya.com/work",
+    siteName: "Sareef Miya",
+    type: "website",
+  },
 };
 
 export default function WorkPage() {
