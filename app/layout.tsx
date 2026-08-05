@@ -26,14 +26,52 @@ const moonlight = localFont({
   display: "swap",
 });
 
+const siteDescription =
+  "Creating visual narratives that speak to the heart of brands. Social media manager, content creator and website designer based in the UAE.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sareefmiya-portfolio.vercel.app"),
-  title: "Sareef Miya",
-  description:
-    "Creating visual narratives that speak to the heart of brands. Social media manager, content creator and website designer based in the UAE.",
+  metadataBase: new URL("https://sareefmiya.com"),
+  title: {
+    default: "Sareef Miya",
+    template: "%s — Sareef Miya",
+  },
+  description: siteDescription,
+  keywords: [
+    "Sareef Miya",
+    "Sareef Miya portfolio",
+    "social media manager UAE",
+    "content creator UAE",
+    "website designer",
+  ],
+  authors: [{ name: "Sareef Miya", url: "https://sareefmiya.com" }],
+  creator: "Sareef Miya",
+  alternates: {
+    canonical: "https://sareefmiya.com",
+  },
+  openGraph: {
+    title: "Sareef Miya",
+    description: siteDescription,
+    url: "https://sareefmiya.com",
+    siteName: "Sareef Miya",
+    type: "website",
+  },
   twitter: {
     card: "summary_large_image",
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Sareef Miya",
+  url: "https://sareefmiya.com",
+  jobTitle: "Social Media Manager & Content Creator",
+  description: siteDescription,
+  image: "https://sareefmiya.com/opengraph-image.png",
+  sameAs: [
+    "https://www.instagram.com/sareefz.17",
+    "https://www.linkedin.com/in/sareef-miya-25305a2a7/",
+  ],
 };
 
 export default function RootLayout({
@@ -47,6 +85,13 @@ export default function RootLayout({
       data-theme="dark"
     >
       <body className="flex min-h-screen flex-col antialiased">
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
