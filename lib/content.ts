@@ -70,19 +70,19 @@ export const webProjects: WebProject[] = [
   {
     slug: "akabare-thakali-restaurant",
     title: "Akabare Thakali Restaurant",
-    image: "/images/ereger.png",
+    image: "/images/Akbare.jpg",
     url: "https://akabare-thakali-restaurant.vercel.app/",
   },
   {
     slug: "ishowcat",
     title: "IShowCat",
-    image: "/images/efwfwe.png",
+    image: "/images/Ishowshop.jpg",
     url: "https://ishowcat-site.vercel.app/",
   },
   {
     slug: "llm-council",
     title: "LLM Council",
-    image: "/images/segwgr.png",
+    image: "/images/LLMCouncil.jpg",
     url: "https://llm-council-nu-tan.vercel.app/",
   },
 ];
