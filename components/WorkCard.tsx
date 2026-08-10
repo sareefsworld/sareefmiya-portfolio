@@ -1,27 +1,25 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { riseIn } from "@/lib/motion";
 import type { WorkPost } from "@/lib/content";
+import type { CSSProperties, Ref } from "react";
 
+// Presentational only — no entrance animation of its own. On mobile it's
+// wrapped in <Reveal> by the caller; on desktop ProjectsStackReveal owns a
+// ref to the wrapper div here (for GSAP Flip) and passes order/className
+// directly, since it drives the whole row's layout itself.
 export default function WorkCard({
   post,
-  index,
+  className,
+  style,
+  ref,
 }: {
   post: WorkPost;
-  index: number;
+  className?: string;
+  style?: CSSProperties;
+  ref?: Ref<HTMLDivElement>;
 }) {
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.15, margin: "0px 0px -80px 0px" }}
-      variants={riseIn}
-      transition={{ delay: (index % 4) * 0.2 }}
-      className="basis-[calc(50%-8px)] grow-0 md:basis-[calc(25%-12px)]"
-    >
+    <div ref={ref} style={style} className={className}>
       <Link
         href={`/work/${post.slug}`}
         data-cursor-hover
@@ -52,6 +50,6 @@ export default function WorkCard({
           <span className="text-h4">{post.title}</span>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }

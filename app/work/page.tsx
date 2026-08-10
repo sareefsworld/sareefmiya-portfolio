@@ -34,7 +34,13 @@ export default function WorkPage() {
       <div className="container-1200 pb-16 md:pb-24">
         <div className="flex flex-wrap gap-4">
           {workPosts.map((post, i) => (
-            <WorkCard key={post.slug} post={post} index={i} />
+            <Reveal
+              key={post.slug}
+              delay={(i % 4) * 0.15}
+              className="basis-[calc(50%-8px)] grow-0 md:basis-[calc(25%-12px)]"
+            >
+              <WorkCard post={post} />
+            </Reveal>
           ))}
         </div>
 

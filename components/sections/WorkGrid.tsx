@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import WorkCard from "@/components/WorkCard";
+import ProjectsStackReveal from "@/components/ProjectsStackReveal";
 import WebProjectCard from "@/components/WebProjectCard";
 import { fromLeft, fromRight } from "@/lib/motion";
 import { workPosts, webProjects } from "@/lib/content";
@@ -17,11 +17,7 @@ export default function WorkGrid() {
           </Reveal>
         </div>
 
-        <div className="flex flex-wrap gap-4">
-          {workPosts.map((post, i) => (
-            <WorkCard key={post.slug} post={post} index={i} />
-          ))}
-        </div>
+        <ProjectsStackReveal posts={workPosts} />
 
         <Reveal variants={fromLeft} className="text-h3 mt-16 mb-8 md:mt-24">
           Websites I&apos;ve Built
