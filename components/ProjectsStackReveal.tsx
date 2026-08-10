@@ -117,11 +117,26 @@ function DesktopStack({ posts }: { posts: WorkPost[] }) {
 
       const trigger = ScrollTrigger.create({
         trigger: containerRef.current,
-        start: "top 80%",
+        // The row starts at 0 height (every card is display:none), so
+        // this measures from right where it naturally sits, just below
+        // the heading. "top 95%" — engage almost the instant it enters
+        // the viewport — keeps the first card's reveal close behind the
+        // heading instead of waiting until the row has scrolled most of
+        // the way up the screen, by which point the heading has already
+        // scrolled out of view.
+        start: "top 95%",
         end: () => `+=${n * PX_PER_CARD}`,
         pin: true,
         scrub: 0.4,
-        onUpdate: (self) => revealUpTo(Math.ceil(self.progress * n)),
+        onUpdate: (self) => {
+          // The first card has to be showing the instant the pin engages
+          // (progress 0) — otherwise there's a blank gap right under the
+          // heading before anything appears. `Math.ceil(progress * n)`
+          // gated the first reveal behind 1/n of the whole scroll range;
+          // this instead reveals card 1 immediately and spaces the
+          // remaining n-1 reveals evenly across the rest of the range.
+          revealUpTo(Math.floor(self.progress * (n - 1)) + 1);
+        },
       });
 
       return () => {
