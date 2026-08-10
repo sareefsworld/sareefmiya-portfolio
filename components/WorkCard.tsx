@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { scaleIn } from "@/lib/motion";
+import { riseIn } from "@/lib/motion";
 import type { WorkPost } from "@/lib/content";
 
 export default function WorkCard({
@@ -18,7 +18,7 @@ export default function WorkCard({
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.15, margin: "0px 0px -80px 0px" }}
-      variants={scaleIn}
+      variants={riseIn}
       transition={{ delay: (index % 4) * 0.2 }}
       className="basis-[calc(50%-8px)] grow-0 md:basis-[calc(25%-12px)]"
     >

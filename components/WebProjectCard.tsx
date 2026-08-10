@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { scaleIn } from "@/lib/motion";
+import { riseIn } from "@/lib/motion";
 import type { WebProject } from "@/lib/content";
 
 export default function WebProjectCard({
@@ -17,7 +17,7 @@ export default function WebProjectCard({
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.15, margin: "0px 0px -80px 0px" }}
-      variants={scaleIn}
+      variants={riseIn}
       transition={{ delay: (index % 4) * 0.2 }}
       className="basis-[calc(50%-8px)] grow-0 md:basis-[calc(33.333%-11px)]"
     >
