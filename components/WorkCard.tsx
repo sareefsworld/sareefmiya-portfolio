@@ -3,10 +3,9 @@ import Link from "next/link";
 import type { WorkPost } from "@/lib/content";
 import type { CSSProperties, Ref } from "react";
 
-// Presentational only — no entrance animation of its own. On mobile it's
-// wrapped in <Reveal> by the caller; on desktop ProjectsStackReveal owns a
-// ref to the wrapper div here (for GSAP Flip) and passes order/className
-// directly, since it drives the whole row's layout itself.
+// Presentational only — no entrance animation of its own. Callers that
+// want one wrap it in <Reveal>; callers that don't (the homepage grid)
+// just render it plain, static.
 export default function WorkCard({
   post,
   className,

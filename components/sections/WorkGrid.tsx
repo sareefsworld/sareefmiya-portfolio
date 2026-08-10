@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import ProjectsStackReveal from "@/components/ProjectsStackReveal";
+import WorkCard from "@/components/WorkCard";
 import WebProjectCard from "@/components/WebProjectCard";
 import { fromLeft, fromRight } from "@/lib/motion";
 import { workPosts, webProjects } from "@/lib/content";
@@ -17,7 +17,16 @@ export default function WorkGrid() {
           </Reveal>
         </div>
 
-        <ProjectsStackReveal posts={workPosts} />
+        {/* Static grid — no scroll-gated reveal, no pin, no animation. */}
+        <div className="flex flex-wrap gap-4">
+          {workPosts.map((post) => (
+            <WorkCard
+              key={post.slug}
+              post={post}
+              className="basis-[calc(50%-8px)] grow-0 md:basis-[calc(25%-12px)]"
+            />
+          ))}
+        </div>
 
         <Reveal variants={fromLeft} className="text-h3 mt-16 mb-8 md:mt-24">
           Websites I&apos;ve Built

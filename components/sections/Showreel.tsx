@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { useInView } from "framer-motion";
 import Reveal from "@/components/Reveal";
+import { FlipFadeText } from "@/components/ui/flip-fade-text";
+import { fromLeft } from "@/lib/motion";
 
 export default function Showreel() {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -13,6 +15,9 @@ export default function Showreel() {
 
   return (
     <section className="bg-page py-12 md:py-20">
+      <Reveal variants={fromLeft} className="container-1200 text-h3 mb-8">
+        <FlipFadeText words={["My Edit", "My Work", "My Reel"]} />
+      </Reveal>
       <Reveal className="container-1200">
         <a
           ref={ref}
