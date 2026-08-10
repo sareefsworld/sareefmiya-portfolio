@@ -2,8 +2,40 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { animate, motion, useMotionValue } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import Preloader from "@/components/Preloader";
+import ParticleImage, { type ParticleImageHandle } from "@/components/ParticleImage";
+import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+// NOTE: touch used to call ScrollTrigger.normalizeScroll(true) here — it
+// smooths the jank iOS/Android browser chrome (address bar, etc.) causes
+// for *pinned* ScrollTriggers. Touch no longer pins (see the comment above
+// the useGSAP hook below), so it's not needed for that anymore — and it
+// was actively counterproductive: normalizeScroll nudges the page's
+// scroll position by ~1px as it sets up, which on the short mobile ash
+// corridor was enough to cross ParticleImage's reveal threshold and swap
+// in the particle canvas before the user had scrolled at all, defeating
+// "crisp photo at rest." Removed rather than reintroduced.
+
+// Ash progress (0 -> 1) past which the "Turning ideas into digital
+// experiences" annotation starts fading — reaches 0 opacity exactly as the
+// ash reaches 1, and reverses on scroll-up since it's read straight off
+// live scrub progress every tick.
+const ANNOTATION_FADE_START = 0.7;
+
+// Touch only: how much scroll drives the ash, as a fraction of the
+// viewport height. Unlike desktop, touch does NOT pin the hero — the ash
+// plays out over the hero's own natural scroll instead of a reserved
+// dead-space corridor, so the section below sits flush against the hero
+// with zero gap (the trade-off: the hero is also physically scrolling
+// while it turns to ash, instead of holding still). Desktop is untouched
+// — see the isHandheld branch below.
+const MOBILE_ASH_VH = 15;
 
 const STATS = [
   { target: 3, label: "Years of Experience" },
@@ -30,39 +62,143 @@ function StatNumber({ target, delay }: { target: number; delay: number }) {
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const groupRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLHeadingElement>(null);
-  const [textTravel, setTextTravel] = useState(0);
+  const particleRef = useRef<ParticleImageHandle>(null);
+  const annotationRef = useRef<HTMLDivElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
+  const reducedMotion = usePrefersReducedMotion();
 
-  // Slower parallax layer for the wordmark/photo group (~60%),
-  // matching the "hero background parallax" motion spec.
-  const groupY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  // Single source of truth for the whole hero's scroll sequencing.
+  //
+  // Desktop (pinned, progress 0 -> 1): the whole section is pinned in
+  // place while the portrait disintegrates into ash (and reassembles on
+  // scroll up); everything else stays put. The instant `end` is reached,
+  // GSAP unpins and the section resumes normal document scroll, moving up
+  // and away as one block. Because the unpin and the ash's 0->1 sweep are
+  // driven by the exact same progress value, the ash is guaranteed to
+  // finish exactly as the section starts leaving.
+  //
+  // Touch: deliberately NOT pinned. A pin always needs its own reserved
+  // slice of scroll (the "corridor"), and on a short mobile viewport that
+  // corridor shows up as dead blank space between the hero and the section
+  // below before it's scrolled through. Skipping the pin means there's no
+  // spacer at all — the hero flows straight into the next section with
+  // zero gap — at the cost of the hero also physically scrolling while it
+  // turns to ash, instead of freezing in place first.
+  //
+  // (An earlier version tried to fold the mobile "hero scrolls away" phase
+  // into the pin, via a transform + collapsing the section's own height
+  // once past. That doesn't work: the scroll space is reserved by the
+  // pin-spacer GSAP wraps the section in, not by the section's own height,
+  // and the spacer is sized once when the pin engages — shrinking the
+  // section afterward doesn't shrink the spacer, so it had no effect on
+  // where the next section actually landed. Not pinning on touch at all
+  // sidesteps that entirely.)
+  useGSAP(
+    () => {
+      // Reduced motion: no pin, no ash — the hero is a plain static
+      // section from the very first frame, scrolling normally throughout.
+      if (reducedMotion) return;
+      if (!ref.current) return;
 
-  // The wordmark sinks further than the photo, ending flush with the
-  // bottom of the image container by the time the hero scrolls away.
-  // Measured live (not a fixed px value) so it lands correctly at every
-  // breakpoint, since both the container and the text size fluidly.
-  const textY = useTransform(scrollYProgress, [0, 1], [0, textTravel]);
+      const isHandheld = window.matchMedia("(pointer: coarse)").matches;
+      // Desktop only: how many viewport-heights of *extra* scroll (beyond
+      // the section's own height) drive the ash — unchanged, existing
+      // pacing/behavior. Touch doesn't use this; see `end` below.
+      const desktopExtraVh = 1.2;
+      // A little scrub smoothing on touch so a fast flick doesn't blow
+      // past the ash instantly.
+      const effectiveScrub = isHandheld ? 0.35 : true;
 
-  useEffect(() => {
-    function measure() {
-      if (!groupRef.current || !textRef.current) return;
-      setTextTravel(groupRef.current.offsetHeight - textRef.current.offsetHeight);
-    }
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
+      const trigger = ScrollTrigger.create({
+        trigger: ref.current,
+        start: "top top",
+        // A function (not a fixed string) so it's re-measured on every
+        // ScrollTrigger.refresh() — critical on mobile, where the
+        // viewport height itself changes (address bar showing/hiding) on
+        // top of the section's own height changing (fonts loading).
+        //
+        // Touch: MOBILE_ASH_VH of natural scroll drives the ash — no pin,
+        // so this isn't a reserved corridor, just how much of the hero's
+        // own (unpinned) scroll the 0->1 sweep is spread over.
+        //
+        // Desktop folds the section's own `offsetHeight` into the pin
+        // corridor along with the ash's scroll budget — unchanged,
+        // existing pacing/behavior, do not touch.
+        end: () =>
+          isHandheld
+            ? `+=${window.innerHeight * (MOBILE_ASH_VH / 100)}`
+            : `+=${(ref.current?.offsetHeight ?? 0) + window.innerHeight * desktopExtraVh}`,
+        // Touch gets no pin at all — see the comment above this hook.
+        pin: !isHandheld,
+        // Avoids the small "jump" right as the pin engages on a fast
+        // scroll/flick. Only meaningful when pin is actually on (desktop).
+        anticipatePin: isHandheld ? 0 : 1,
+        pinType: "fixed",
+        scrub: effectiveScrub,
+        onUpdate: (self) => {
+          particleRef.current?.setProgress(self.progress);
+
+          if (annotationRef.current) {
+            const fade = gsap.utils.clamp(
+              0,
+              1,
+              1 - (self.progress - ANNOTATION_FADE_START) / (1 - ANNOTATION_FADE_START),
+            );
+            annotationRef.current.style.opacity = String(fade);
+          }
+        },
+      });
+
+      // Mobile browsers resize the viewport as chrome (address bar, etc.)
+      // settles after load, and web fonts can reflow text after first
+      // paint — both can leave the pin measured against a stale layout,
+      // which shows up as blank space where the next section should be.
+      // Force a recalculation once things settle.
+      const handleWindowLoad = () => ScrollTrigger.refresh();
+      if (document.readyState === "complete") {
+        requestAnimationFrame(handleWindowLoad);
+      } else {
+        window.addEventListener("load", handleWindowLoad, { once: true });
+      }
+      document.fonts?.ready?.then(handleWindowLoad).catch(() => {});
+
+      // The address bar showing/hiding mid-scroll (and orientation
+      // changes) keeps changing the viewport height on mobile well after
+      // load — `end` is a function so it reads the live height, but only
+      // ScrollTrigger.refresh() makes it re-run. Debounced so a burst of
+      // resize events (common while the address bar animates) only
+      // triggers one recalculation.
+      let resizeTimer: ReturnType<typeof setTimeout>;
+      const handleViewportResize = () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 150);
+      };
+      window.addEventListener("resize", handleViewportResize);
+      window.addEventListener("orientationchange", handleViewportResize);
+      window.visualViewport?.addEventListener("resize", handleViewportResize);
+
+      return () => {
+        clearTimeout(resizeTimer);
+        window.removeEventListener("load", handleWindowLoad);
+        window.removeEventListener("resize", handleViewportResize);
+        window.removeEventListener("orientationchange", handleViewportResize);
+        window.visualViewport?.removeEventListener("resize", handleViewportResize);
+        trigger.kill();
+      };
+    },
+    { scope: ref, dependencies: [reducedMotion], revertOnUpdate: true },
+  );
 
   return (
     <section
       ref={ref}
       id="home"
+      // No forced height on mobile — the section sizes to its own content
+      // (portrait + intro text + stats card), same as it always did
+      // before any of this scroll-sequencing work. That's what keeps the
+      // post-ash "hero scrolls away" phase short instead of costing a
+      // full extra screen of dead scroll. Desktop keeps its own
+      // `h-screen` treatment, untouched.
       className="relative flex flex-col overflow-hidden bg-surface px-[30px] pt-[112px] text-ink md:pt-[84px] lg:landscape:h-screen lg:landscape:min-h-[640px] lg:landscape:pb-[24px]"
     >
       <Preloader />
@@ -93,19 +229,13 @@ export default function Hero() {
         </p>
       </div>
 
-      <motion.div
-        style={{ y: groupY }}
-        className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col lg:landscape:flex-1"
-      >
+      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col lg:landscape:flex-1">
         <div
-          ref={groupRef}
           className="relative mt-0 flex items-start justify-center"
           style={{ height: "clamp(320px, 62vw, 720px)" }}
         >
-          <motion.h1
-            ref={textRef}
+          <h1
             style={{
-              y: textY,
               fontSize: "clamp(206px, 59.5vw, 865px)",
               letterSpacing: "0.005em",
               marginTop: "-10vw",
@@ -113,23 +243,23 @@ export default function Hero() {
             className="text-display font-heading relative z-0 select-none bg-[linear-gradient(180deg,#ff0000_0%,transparent_100%)] bg-clip-text leading-[0.9] text-transparent"
           >
             PORTFOLIO
-          </motion.h1>
+          </h1>
 
-          <div className="absolute inset-x-0 bottom-0 z-20 flex h-full items-end justify-center overflow-hidden">
-            <Image
+          <div className="absolute inset-x-0 bottom-0 z-20 h-full overflow-hidden">
+            <ParticleImage
+              ref={particleRef}
               src="/images/HeroImage.png"
               alt="Sareef Miya"
-              height={1056}
-              width={1878}
               priority
-              className="h-full w-auto max-w-none object-contain"
+              className="h-full w-full"
             />
           </div>
 
         </div>
-      </motion.div>
+      </div>
 
       <div
+        ref={annotationRef}
         className="absolute right-1/3 top-1/2 z-30 translate-x-1/2 -translate-y-1/2"
         style={{ marginTop: "clamp(30px, 11.6vw, 140px)" }}
       >
