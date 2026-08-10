@@ -104,9 +104,7 @@ export default function Hero() {
       if (!ref.current) return;
 
       const isHandheld = window.matchMedia("(pointer: coarse)").matches;
-      // Desktop only: how many viewport-heights of *extra* scroll (beyond
-      // the section's own height) drive the ash — bumped up from 1.2 so
-      // the dissolve reads as a slower, more deliberate sweep. Touch
+      // Desktop: how many viewport-heights of scroll drive the ash. Touch
       // doesn't use this; see `end` below.
       const desktopExtraVh = 1.6;
       // Barely any scrub smoothing — just enough to take the edge off raw
@@ -131,13 +129,19 @@ export default function Hero() {
         // so this isn't a reserved corridor, just how much of the hero's
         // own (unpinned) scroll the 0->1 sweep is spread over.
         //
-        // Desktop folds the section's own `offsetHeight` into the pin
-        // corridor along with the ash's scroll budget — unchanged,
-        // existing pacing/behavior, do not touch.
+        // Desktop: purely the ash's own scroll budget (innerHeight *
+        // desktopExtraVh). This used to also add the section's own
+        // offsetHeight on top — but GSAP's pin-spacer *already* reserves
+        // the pinned element's natural height on its own, independent of
+        // whatever `end - start` is set to (confirmed by measuring the
+        // live spacer: it was H + D, not just D). Adding offsetHeight
+        // here counted it a second time, on top of that, producing a
+        // dead corridor roughly one whole viewport-height taller than the
+        // ash actually needs.
         end: () =>
           isHandheld
             ? `+=${window.innerHeight * (MOBILE_ASH_VH / 100)}`
-            : `+=${(ref.current?.offsetHeight ?? 0) + window.innerHeight * desktopExtraVh}`,
+            : `+=${window.innerHeight * desktopExtraVh}`,
         // Touch gets no pin at all — see the comment above this hook.
         pin: !isHandheld,
         // Avoids the small "jump" right as the pin engages on a fast
