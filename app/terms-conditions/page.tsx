@@ -10,11 +10,11 @@ export default function TermsConditionsPage() {
     <div className="container-1200 max-w-2xl pb-16 pt-[140px] md:pb-24">
       <h1 className="text-display mb-6">Terms &amp; Conditions</h1>
       <p className="text-body-14 mb-8 text-body">
-        <em>Last updated: August 4, 2026.</em>
+        <em>Last updated: August 10, 2026.</em>
       </p>
       <div className="text-body-16 flex flex-col gap-6 text-body">
         <p>
-          By using this website (sareefmiya-portfolio.vercel.app), you agree
+          By using this website (sareefmiya.com), you agree
           to the terms below. If you don&apos;t agree, please don&apos;t use
           the site.
         </p>
@@ -39,8 +39,8 @@ export default function TermsConditionsPage() {
         <h2 className="text-h4 text-ink">Contact</h2>
         <p>
           Questions about these terms can be sent to{" "}
-          <a href="mailto:Sareefmiya1717@gmail.com" className="text-ink underline">
-            Sareefmiya1717@gmail.com
+          <a href="mailto:sareefmiya1717@gmail.com" className="text-ink underline">
+            sareefmiya1717@gmail.com
           </a>
           .
         </p>
