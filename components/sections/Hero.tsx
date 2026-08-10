@@ -34,8 +34,11 @@ const ANNOTATION_FADE_START = 0.7;
 // dead-space corridor, so the section below sits flush against the hero
 // with zero gap (the trade-off: the hero is also physically scrolling
 // while it turns to ash, instead of holding still). Desktop is untouched
-// — see the isHandheld branch below.
-const MOBILE_ASH_VH = 15;
+// — see the isHandheld branch below. Sized generously (spread over
+// nearly half a screen of scroll) so the dissolve reads as a slow, deliberate
+// transition rather than snapping to full ash in the first few pixels of
+// scroll — it's still well within how far the photo stays on screen.
+const MOBILE_ASH_VH = 45;
 
 const STATS = [
   { target: 3, label: "Years of Experience" },
@@ -102,12 +105,19 @@ export default function Hero() {
 
       const isHandheld = window.matchMedia("(pointer: coarse)").matches;
       // Desktop only: how many viewport-heights of *extra* scroll (beyond
-      // the section's own height) drive the ash — unchanged, existing
-      // pacing/behavior. Touch doesn't use this; see `end` below.
-      const desktopExtraVh = 1.2;
-      // A little scrub smoothing on touch so a fast flick doesn't blow
-      // past the ash instantly.
-      const effectiveScrub = isHandheld ? 0.35 : true;
+      // the section's own height) drive the ash — bumped up from 1.2 so
+      // the dissolve reads as a slower, more deliberate sweep. Touch
+      // doesn't use this; see `end` below.
+      const desktopExtraVh = 1.6;
+      // Barely any scrub smoothing — just enough to take the edge off raw
+      // touch-scroll jitter. This used to be 0.35s, which on touch's short
+      // (unpinned) ash range meant the shader's progress lagged well
+      // behind the actual scroll position: users would scroll right past
+      // the ash range before the visual catch-up finished, reading as "the
+      // effect waits until I've scrolled halfway down the page." Desktop
+      // stays fully tied to the scrollbar (no lag at all) since it's
+      // pinned and has a much longer corridor to work with.
+      const effectiveScrub = isHandheld ? 0.08 : true;
 
       const trigger = ScrollTrigger.create({
         trigger: ref.current,

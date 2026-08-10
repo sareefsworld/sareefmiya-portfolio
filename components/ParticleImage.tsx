@@ -323,11 +323,11 @@ export default function ParticleImage({
 
       // The PNG stays showing (crisp, untouched) at rest. The moment
       // progress actually moves off zero, the particle canvas fades in
-      // fast (150ms, via the `transition-opacity` classes below) and takes
-      // over — so the effect "appears quickly" instead of sitting there
-      // pixelated the whole time the page is at rest. Direct DOM writes
-      // here (not React state) because this can fire every frame during a
-      // scrub.
+      // (300ms, via the `transition-opacity` classes below) and takes
+      // over — a soft crossfade rather than a snap, so the handoff itself
+      // reads as part of the dissolve instead of a visible swap. Direct
+      // DOM writes here (not React state) because this can fire every
+      // frame during a scrub.
       const REVEAL_THRESHOLD = 0.004;
       let particlesVisible = false;
 
@@ -414,7 +414,7 @@ export default function ParticleImage({
 
   return (
     <div ref={rootRef} className={`relative ${className}`}>
-      {/* Crisp and visible at rest. Fades out (150ms) once the particle
+      {/* Crisp and visible at rest. Fades out (300ms) once the particle
           canvas takes over on scroll — see setParticlesVisible above. */}
       <Image
         ref={imgRef}
@@ -423,12 +423,12 @@ export default function ParticleImage({
         fill
         priority={priority}
         sizes="100vw"
-        className="pointer-events-none object-cover transition-opacity duration-150"
+        className="pointer-events-none object-cover transition-opacity duration-300"
       />
       {!reducedMotion && (
         <canvas
           ref={canvasRef}
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-150"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300"
           aria-hidden="true"
         />
       )}

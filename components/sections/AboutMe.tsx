@@ -38,8 +38,8 @@ export default function AboutMe() {
             className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-2xl"
           >
             <Image
-              src="/images/honor-youtube-silver-play.png"
-              alt="YouTube Silver Play Button presented to Sareef Miya for passing 100,000 subscribers"
+              src="/images/HeroImage.png"
+              alt="Portrait of Sareef Miya"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-contain"
