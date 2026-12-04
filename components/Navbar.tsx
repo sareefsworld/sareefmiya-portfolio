@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
@@ -14,6 +15,7 @@ const LINKS = [
   { href: "/#home", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/work", label: "Works" },
+  { href: "/barista", label: "Barista" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -26,6 +28,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
+  const pathname = usePathname();
+  const isBarista = pathname === "/barista";
 
   const opacity = useTransform(scrollY, [0, FADE_DISTANCE], [1, 0], { clamp: true });
 
@@ -50,15 +54,19 @@ export default function Navbar() {
           style={{ pointerEvents: scrolled ? "none" : "auto" }}
           className="container-1200 flex items-center justify-between py-6"
         >
-          <Link
-            href="/"
-            data-cursor-hover
-            tabIndex={scrolled ? -1 : 0}
-            className="flex flex-col text-[11px] font-medium uppercase leading-tight tracking-wider text-ink transition hover:text-accent"
-          >
-            <span className="text-[#ff0000]">Web Designer</span>
-            <span>Digital Creator</span>
-          </Link>
+          {isBarista ? (
+            <span />
+          ) : (
+            <Link
+              href="/"
+              data-cursor-hover
+              tabIndex={scrolled ? -1 : 0}
+              className="flex flex-col text-[11px] font-medium uppercase leading-tight tracking-wider text-ink transition hover:text-accent"
+            >
+              <span className="text-[#ff0000]">Web Designer</span>
+              <span>Digital Creator</span>
+            </Link>
+          )}
 
           <nav className="hidden items-center gap-10 md:flex">
             {LINKS.map((link) => (

@@ -1,5 +1,7 @@
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Ticker from "@/components/Ticker";
+import { baristaExperience, baristaSkills } from "@/lib/content";
 
 export default function AboutMe() {
   return (
@@ -27,7 +29,55 @@ export default function AboutMe() {
             I&apos;m also a web developer and designer, building cool,
             modern websites to match.
           </p>
+          <p className="mt-6">
+            Alongside that, I&apos;m a barista with 3+ years of experience
+            making espresso-based and specialty drinks in busy cafés —
+            skilled with espresso machines and grinders, milk steaming and
+            latte art, and keeping drinks consistent during rushes.{" "}
+            <Link
+              href="/barista"
+              data-cursor-hover
+              className="text-ink underline decoration-accent/60 decoration-2 underline-offset-4 transition hover:text-accent"
+            >
+              See my full barista experience
+            </Link>
+            .
+          </p>
         </Reveal>
+
+        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2">
+          <Reveal delay={0.2}>
+            <p className="text-h5 mb-5 text-body">Barista Experience</p>
+            <div className="flex flex-col gap-4">
+              {baristaExperience.map((job) => (
+                <div key={job.company} className="rounded-2xl bg-panel p-6">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                    <p className="text-h5">
+                      {job.role}
+                      <span className="text-body"> — {job.company}</span>
+                    </p>
+                    <p className="text-body-14 text-body">{job.dates}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.3}>
+            <p className="text-h5 mb-5 text-body">Barista Skills</p>
+            <div className="flex flex-wrap gap-3">
+              {baristaSkills.map((skill) => (
+                <span
+                  key={skill}
+                  data-cursor-hover
+                  className="text-body-16 rounded-full bg-panel px-5 py-3 text-ink transition hover:-translate-y-0.5 hover:bg-accent hover:text-white hover:shadow-lg"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

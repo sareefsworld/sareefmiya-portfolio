@@ -57,6 +57,51 @@ export const workPosts: WorkPost[] = [
   },
 ];
 
+export type BaristaJob = {
+  role: string;
+  company: string;
+  dates: string;
+  bullets: string[];
+};
+
+// Shared between the /barista page and the homepage About Me section so the
+// two stay in sync without duplicating the content.
+export const baristaExperience: BaristaJob[] = [
+  {
+    role: "Barista",
+    company: "ADNOC Distribution",
+    dates: "Jan 2023 – May 2025",
+    bullets: [
+      "Served customers from many different backgrounds",
+      "Built a fast, accurate system for preparing drinks and food orders",
+      "Ran and maintained all kinds of coffee equipment, from traditional espresso machines to cold-brew systems",
+      "Knew a wide range of coffee preparations, specialty drinks and syrups",
+      "Handled cash and did basic bookkeeping",
+    ],
+  },
+  {
+    role: "Barista",
+    company: "Himalaye Cafe",
+    dates: "Dec 2021 – Dec 2022",
+    bullets: [
+      "Prepared and served hot and cold drinks: coffee, espresso drinks, blended coffees and teas",
+      "Explained coffee blends and how drinks are prepared",
+      "Described menu items and recommended products to customers",
+      "Checked fridge, freezer and heating equipment temperatures",
+    ],
+  },
+];
+
+export const baristaSkills: string[] = [
+  "Customer Service",
+  "Coffee Brewing",
+  "Beverage Preparation",
+  "Latte Art",
+  "Espresso Machine Operation",
+  "Cash Handling",
+  "Food Preparation",
+];
+
 export type WebProject = {
   slug: string;
   title: string;

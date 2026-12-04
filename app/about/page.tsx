@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { fromLeft, fromRight } from "@/lib/motion";
+import { baristaExperience, baristaSkills } from "@/lib/content";
 
 const description =
   "Social media manager, content creator, graphic designer and web developer based in the UAE — 3+ years managing high-growth YouTube and Instagram accounts.";
@@ -43,6 +44,19 @@ export default function AboutPage() {
             sneaker campaign key art to a complete coffee brand system, show
             that range in practice.
           </p>
+          <p className="text-body-20 mt-6 max-w-lg text-body">
+            Alongside that, I&apos;m a barista with 3+ years of experience
+            making espresso-based and specialty drinks in busy cafés,
+            skilled with espresso machines, milk steaming and latte art.{" "}
+            <Link
+              href="/barista"
+              data-cursor-hover
+              className="text-ink underline decoration-accent/60 decoration-2 underline-offset-4 transition hover:text-accent"
+            >
+              See my full barista experience
+            </Link>
+            .
+          </p>
           <Link
             href="/contact"
             data-cursor-hover
@@ -64,6 +78,40 @@ export default function AboutPage() {
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-contain"
           />
+        </Reveal>
+      </div>
+
+      <div className="container-1200 grid grid-cols-1 gap-10 pb-16 md:grid-cols-2 md:pb-24">
+        <Reveal delay={0.2}>
+          <p className="text-h5 mb-5 text-body">Barista Experience</p>
+          <div className="flex flex-col gap-4">
+            {baristaExperience.map((job) => (
+              <div key={job.company} className="rounded-2xl bg-panel p-6">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <p className="text-h5">
+                    {job.role}
+                    <span className="text-body"> — {job.company}</span>
+                  </p>
+                  <p className="text-body-14 text-body">{job.dates}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.3}>
+          <p className="text-h5 mb-5 text-body">Barista Skills</p>
+          <div className="flex flex-wrap gap-3">
+            {baristaSkills.map((skill) => (
+              <span
+                key={skill}
+                data-cursor-hover
+                className="text-body-16 rounded-full bg-panel px-5 py-3 text-ink transition hover:-translate-y-0.5 hover:bg-accent hover:text-white hover:shadow-lg"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
         </Reveal>
       </div>
     </div>
