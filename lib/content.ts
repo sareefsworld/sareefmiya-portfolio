@@ -60,46 +60,79 @@ export const workPosts: WorkPost[] = [
 export type BaristaJob = {
   role: string;
   company: string;
+  location: string;
   dates: string;
   bullets: string[];
 };
 
-// Shared between the /barista page and the homepage About Me section so the
-// two stay in sync without duplicating the content.
+// Shared between the /barista page, the /about page and the homepage About Me
+// section so they stay in sync without duplicating the content.
 export const baristaExperience: BaristaJob[] = [
   {
     role: "Barista",
     company: "ADNOC Distribution",
-    dates: "Jan 2023 – May 2025",
+    location: "Dubai, UAE",
+    dates: "Jan 2023 – May 2026",
     bullets: [
-      "Served customers from many different backgrounds",
-      "Built a fast, accurate system for preparing drinks and food orders",
-      "Ran and maintained all kinds of coffee equipment, from traditional espresso machines to cold-brew systems",
-      "Knew a wide range of coffee preparations, specialty drinks and syrups",
-      "Handled cash and did basic bookkeeping",
+      "Served a high volume of customers daily with fast, friendly and professional service",
+      "Prepared espresso drinks, specialty coffees and food orders accurately during peak hours",
+      "Operated, cleaned and maintained espresso machines, grinders and cold-brew equipment",
+      "Kept the coffee bar clean and organised, following strict hygiene and quality standards",
+      "Handled cash payments accurately and supported basic bookkeeping tasks",
     ],
   },
   {
     role: "Barista",
     company: "Himalaye Cafe",
+    location: "Kathmandu, Nepal",
     dates: "Dec 2021 – Dec 2022",
     bullets: [
-      "Prepared and served hot and cold drinks: coffee, espresso drinks, blended coffees and teas",
-      "Explained coffee blends and how drinks are prepared",
-      "Described menu items and recommended products to customers",
-      "Checked fridge, freezer and heating equipment temperatures",
+      "Prepared hot and cold beverages, including espresso drinks, blended coffees and teas",
+      "Guided customers through the menu and recommended drinks and add-ons to suit their taste",
+      "Presented drinks with latte art to a consistent cafe standard",
+      "Checked fridge and freezer temperatures to meet food safety standards",
     ],
   },
 ];
 
+// Non-barista role from the barista CV — only shown on the /barista page.
+export const freelanceExperience: BaristaJob = {
+  role: "Social Media & Content Creator",
+  company: "Freelance",
+  location: "Dubai, UAE",
+  dates: "Jun 2026 – Present",
+  bullets: [
+    "Create and edit short-form videos for YouTube Shorts and Instagram, including a monetised YouTube channel",
+    "Plan content, write captions and optimise posts to grow audience reach and engagement",
+    "Manage creator accounts and keep a consistent posting schedule",
+  ],
+};
+
 export const baristaSkills: string[] = [
   "Customer Service",
-  "Coffee Brewing",
-  "Beverage Preparation",
-  "Latte Art",
-  "Espresso Machine Operation",
+  "Espresso & Coffee Brewing",
+  "Milk Steaming & Latte Art",
+  "Food & Beverage Preparation",
   "Cash Handling",
-  "Food Preparation",
+  "Hygiene & Food Safety",
+  "Espresso Machine Care",
+];
+
+export const baristaDetails: { title: string; items: string[] }[] = [
+  {
+    title: "Additional Skills",
+    items: [
+      "Social Media Management",
+      "Content Creation & Video Editing",
+      "Graphic Design",
+      "Website Building",
+    ],
+  },
+  { title: "Languages", items: ["English", "Hindi", "Nepali (Native)"] },
+  {
+    title: "Education",
+    items: ["High School", "Barista Training (2 Months)", "Computer Training"],
+  },
 ];
 
 export type WebProject = {

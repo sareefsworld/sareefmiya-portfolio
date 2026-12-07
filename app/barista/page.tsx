@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import LatteArtSlider from "@/components/LatteArtSlider";
 import Reveal from "@/components/Reveal";
-import { baristaExperience, baristaSkills } from "@/lib/content";
+import {
+  baristaDetails,
+  baristaExperience,
+  baristaSkills,
+  freelanceExperience,
+} from "@/lib/content";
+import { fromRight } from "@/lib/motion";
 
 const description =
-  "Sareef Miya — barista with 3+ years of experience making espresso-based and specialty drinks in busy cafés, skilled with espresso machines, milk steaming and latte art.";
+  "Sareef Miya — Dubai-based barista with 4+ years of experience in busy cafes in the UAE and Nepal, skilled in espresso, milk steaming, latte art and coffee machine care.";
 
 export const metadata: Metadata = {
   title: "Barista",
@@ -19,28 +25,32 @@ export const metadata: Metadata = {
   },
 };
 
-const LATTE_ART = [
-  "/images/latte-art-1.jpg",
-  "/images/latte-art-2.jpg",
-  "/images/latte-art-3.jpg",
-  "/images/latte-art-4.jpg",
-  "/images/latte-art-5.jpg",
-  "/images/latte-art-6.jpg",
-];
-
 export default function BaristaPage() {
   return (
     <div className="pt-[140px]">
-      <div className="container-1200 pb-14">
-        <Reveal className="text-display">Barista</Reveal>
-        <Reveal delay={0.15} className="text-body-20 mt-4 max-w-2xl text-body">
-          Barista with 3+ years of experience making espresso-based and
-          specialty drinks in busy cafés. Skilled with espresso machines and
-          grinders, milk steaming and latte art, and at keeping drinks
-          consistent during rushes. Friendly and reliable, with strong
-          customer service and a focus on cleanliness, speed and accuracy.
-          Also experienced in content creation and social media, so I can
-          help promote a café&apos;s drinks and events online.
+      <div className="container-1200 grid grid-cols-1 items-center gap-10 pb-16 md:grid-cols-2 lg:gap-14">
+        <div className="min-w-0">
+          <Reveal className="text-display">Barista</Reveal>
+          <Reveal delay={0.15} className="text-body-20 mt-4 max-w-2xl text-body">
+            Dubai-based barista with 4+ years of hands-on experience in busy
+            cafes in the UAE and Nepal. Skilled in espresso preparation, milk
+            steaming, latte art and coffee machine care. Known for fast,
+            friendly service, high hygiene standards and consistent drink
+            quality during peak hours. Also brings social media and content
+            creation skills that help cafes promote their drinks and events.
+          </Reveal>
+          <Reveal delay={0.25} className="text-body-16 mt-6 text-ink">
+            Bur Juman, Dubai <span className="text-accent">—</span> Available to
+            start immediately
+          </Reveal>
+          <Reveal delay={0.3} className="text-body-16 mt-4 text-body">
+            Latte art from behind the bar: hearts, rosettas, tulips and swans,
+            free-poured on espresso.
+          </Reveal>
+        </div>
+
+        <Reveal variants={fromRight} delay={0.2} className="min-w-0">
+          <LatteArtSlider />
         </Reveal>
       </div>
 
@@ -48,7 +58,7 @@ export default function BaristaPage() {
         <Reveal className="text-h3 mb-8">Experience</Reveal>
 
         <div className="flex flex-col gap-4">
-          {baristaExperience.map((job, i) => (
+          {[...baristaExperience, freelanceExperience].map((job, i) => (
             <Reveal
               key={job.company}
               delay={i * 0.15}
@@ -59,7 +69,9 @@ export default function BaristaPage() {
                   {job.role}
                   <span className="text-body"> — {job.company}</span>
                 </p>
-                <p className="text-body-14 text-body">{job.dates}</p>
+                <p className="text-body-14 text-body">
+                  {job.location} | {job.dates}
+                </p>
               </div>
               <ul className="text-body-16 mt-5 flex flex-col gap-2 text-body">
                 {job.bullets.map((bullet) => (
@@ -88,27 +100,22 @@ export default function BaristaPage() {
           ))}
         </Reveal>
 
-        <Reveal className="text-h3 mt-16 mb-4 md:mt-24">Latte Art</Reveal>
-        <Reveal delay={0.1} className="text-body-16 mb-8 max-w-xl text-body">
-          A few pours from behind the bar — hearts, rosettas, tulips and
-          swans, free-poured on espresso.
-        </Reveal>
-
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          {LATTE_ART.map((src, i) => (
+        <div className="mt-16 grid grid-cols-1 gap-4 md:mt-24 md:grid-cols-3">
+          {baristaDetails.map((group, i) => (
             <Reveal
-              key={src}
-              delay={(i % 3) * 0.1}
-              className="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-panel"
+              key={group.title}
+              delay={i * 0.1}
+              className="rounded-2xl bg-panel p-6 md:p-8"
             >
-              <Image
-                src={src}
-                alt={`Latte art poured by Sareef Miya, ${i + 1}`}
-                fill
-                sizes="(min-width: 768px) 33vw, 50vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 ring-1 ring-inset ring-white/10 transition duration-300 group-hover:ring-accent/60" />
+              <p className="text-h5 mb-5">{group.title}</p>
+              <ul className="text-body-16 flex flex-col gap-2 text-body">
+                {group.items.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="text-accent">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           ))}
         </div>

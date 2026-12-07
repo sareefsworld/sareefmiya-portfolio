@@ -30,10 +30,10 @@ export default function AboutMe() {
             modern websites to match.
           </p>
           <p className="mt-6">
-            Alongside that, I&apos;m a barista with 3+ years of experience
-            making espresso-based and specialty drinks in busy cafés —
-            skilled with espresso machines and grinders, milk steaming and
-            latte art, and keeping drinks consistent during rushes.{" "}
+            Alongside that, I&apos;m a Dubai-based barista with 4+ years of
+            hands-on experience in busy cafes in the UAE and Nepal — skilled in
+            espresso preparation, milk steaming, latte art and coffee machine
+            care, with consistent drink quality during peak hours.{" "}
             <Link
               href="/barista"
               data-cursor-hover

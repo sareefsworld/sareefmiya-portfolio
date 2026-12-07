@@ -45,9 +45,10 @@ export default function AboutPage() {
             that range in practice.
           </p>
           <p className="text-body-20 mt-6 max-w-lg text-body">
-            Alongside that, I&apos;m a barista with 3+ years of experience
-            making espresso-based and specialty drinks in busy cafés,
-            skilled with espresso machines, milk steaming and latte art.{" "}
+            Alongside that, I&apos;m a Dubai-based barista with 4+ years of
+            hands-on experience in busy cafes in the UAE and Nepal, skilled in
+            espresso preparation, milk steaming, latte art and coffee machine
+            care.{" "}
             <Link
               href="/barista"
               data-cursor-hover
