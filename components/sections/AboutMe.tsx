@@ -19,8 +19,8 @@ export default function AboutMe() {
           <p>
             I&apos;m Sareef, a UAE-based social media manager and content
             creator with 3+ years growing creator and brand accounts across
-            YouTube and Instagram — currently managing communities of 186K+
-            and 306K+ followers, and holding a YouTube Silver Play Button for
+            YouTube and Instagram — currently managing communities of 302K+
+            and 327K+ followers, and holding a YouTube Silver Play Button for
             crossing the 100K mark. My work spans the full pipeline behind a
             brand&apos;s online presence: short-form video editing, graphic
             design, brand identity systems, and web development — the range

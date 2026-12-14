@@ -31,8 +31,8 @@ export default function AboutPage() {
           <p className="text-body-20 max-w-lg text-body">
             I&apos;m a social media manager and content creator based in the
             UAE, with 3+ years of experience growing high-engagement creator
-            and brand accounts. I currently manage communities of 186K+
-            YouTube subscribers and 306K+ Instagram followers, and hold a
+            and brand accounts. I currently manage communities of 302K+
+            YouTube subscribers and 327K+ Instagram followers, and hold a
             YouTube Silver Play Button for crossing the 100K milestone.
           </p>
           <p className="text-body-20 mt-6 max-w-lg text-body">

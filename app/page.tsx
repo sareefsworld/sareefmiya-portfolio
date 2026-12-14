@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import StatusBar from "@/components/sections/StatusBar";
+import Channels from "@/components/sections/Channels";
 import WorkGrid from "@/components/sections/WorkGrid";
 import StatsRow from "@/components/sections/StatsRow";
 import AboutMe from "@/components/sections/AboutMe";
@@ -11,7 +12,7 @@ import Contact from "@/components/sections/Contact";
 
 export const metadata: Metadata = {
   description:
-    "Sareef Miya — social media manager, content creator, graphic designer, and web developer based in the UAE. 3+ years growing 186K+ YouTube and 306K+ Instagram audiences.",
+    "Sareef Miya — social media manager, content creator, graphic designer, and web developer based in the UAE. 3+ years growing 302K+ YouTube and 327K+ Instagram audiences.",
   alternates: {
     canonical: "https://sareefmiya.com",
   },
@@ -22,11 +23,12 @@ export default function Home() {
     <>
       <Hero />
       <StatusBar />
+      <Channels />
       <WorkGrid />
       <StatsRow
         stats={[
-          { target: 186, suffix: "k+", label: "YouTube subscribers managed" },
-          { target: 306, suffix: "k+", label: "Instagram followers managed" },
+          { target: 302, suffix: "k+", label: "YouTube subscribers managed" },
+          { target: 327, suffix: "k+", label: "Instagram followers managed" },
           { target: 3, suffix: "+", label: "Years of experience" },
           { target: 4, suffix: "", label: "Major platforms mastered" },
         ]}

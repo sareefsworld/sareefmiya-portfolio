@@ -48,67 +48,71 @@ export default function Navbar() {
       transition={{ type: "spring", stiffness: 300, damping: 40, delay: 2 }}
       className="fixed inset-x-0 top-0 z-50"
     >
-      <motion.div style={{ opacity }} className="bg-surface/90 backdrop-blur">
-        <div
-          aria-hidden={scrolled}
-          style={{ pointerEvents: scrolled ? "none" : "auto" }}
-          className="container-1200 flex items-center justify-between py-6"
-        >
-          {isBarista ? (
-            <span />
-          ) : (
-            <Link
-              href="/"
-              data-cursor-hover
-              tabIndex={scrolled ? -1 : 0}
-              className="flex flex-col text-[11px] font-medium uppercase leading-tight tracking-wider text-ink transition hover:text-accent"
-            >
-              <span className="text-[#ff0000]">Web Designer</span>
-              <span>Digital Creator</span>
-            </Link>
-          )}
-
-          <nav className="hidden items-center gap-10 md:flex">
-            {LINKS.map((link) => (
+      {/* Positioning box for the menu trigger: only as tall as the bar, so the
+          trigger doesn't shift when the open menu makes the header taller. */}
+      <div className="relative">
+        <motion.div style={{ opacity }} className="bg-surface/90 backdrop-blur">
+          <div
+            aria-hidden={scrolled}
+            style={{ pointerEvents: scrolled ? "none" : "auto" }}
+            className="container-1200 flex items-center justify-between py-6"
+          >
+            {isBarista ? (
+              <span />
+            ) : (
               <Link
-                key={link.href}
-                href={link.href}
+                href="/"
                 data-cursor-hover
                 tabIndex={scrolled ? -1 : 0}
-                className="relative text-body-16 text-ink transition hover:text-accent after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
+                className="flex flex-col text-[11px] font-medium uppercase leading-tight tracking-wider text-ink transition hover:text-accent"
               >
-                {link.label}
+                <span className="text-[#ff0000]">Web Designer</span>
+                <span>Digital Creator</span>
               </Link>
-            ))}
-          </nav>
-        </div>
-      </motion.div>
+            )}
 
-      {/* Mobile-only menu trigger; sits outside the fading bar so it stays
-          put regardless of scroll. Desktop never shows a hamburger. */}
-      <div className="pointer-events-none absolute inset-0 flex items-center md:hidden">
-        <div className="container-1200 flex w-full justify-end py-6">
-          <button
-            type="button"
-            data-cursor-hover
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="pointer-events-auto flex h-11 w-11 flex-none flex-col items-center justify-center gap-1.5 rounded-lg bg-panel"
-          >
-            <motion.span
-              animate={{ rotate: open ? 45 : 0, y: open ? 6 : 0 }}
-              className="block h-0.5 w-5 bg-white"
-            />
-            <motion.span
-              animate={{ opacity: open ? 0 : 1 }}
-              className="block h-0.5 w-5 bg-white"
-            />
-            <motion.span
-              animate={{ rotate: open ? -45 : 0, y: open ? -6 : 0 }}
-              className="block h-0.5 w-5 bg-white"
-            />
-          </button>
+            <nav className="hidden items-center gap-10 md:flex">
+              {LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  data-cursor-hover
+                  tabIndex={scrolled ? -1 : 0}
+                  className="relative text-body-16 text-ink transition hover:text-accent after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </motion.div>
+
+        {/* Mobile-only menu trigger; sits outside the fading bar so it stays
+            put regardless of scroll. Desktop never shows a hamburger. */}
+        <div className="pointer-events-none absolute inset-0 flex items-center md:hidden">
+          <div className="container-1200 flex w-full justify-end py-6">
+            <button
+              type="button"
+              data-cursor-hover
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+              className="pointer-events-auto flex h-11 w-11 flex-none flex-col items-center justify-center gap-1.5 rounded-lg bg-panel"
+            >
+              <motion.span
+                animate={{ rotate: open ? 45 : 0, y: open ? 8 : 0 }}
+                className="block h-0.5 w-5 bg-white"
+              />
+              <motion.span
+                animate={{ opacity: open ? 0 : 1 }}
+                className="block h-0.5 w-5 bg-white"
+              />
+              <motion.span
+                animate={{ rotate: open ? -45 : 0, y: open ? -8 : 0 }}
+                className="block h-0.5 w-5 bg-white"
+              />
+            </button>
+          </div>
         </div>
       </div>
 

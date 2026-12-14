@@ -69,11 +69,15 @@ export default function FloatingContact() {
       threshold = heroBottom();
     }
     window.addEventListener("resize", handleResize);
-    setPastHero(scrollY.get() > threshold);
+    // Initial check runs in a frame callback rather than synchronously in the effect body.
+    const frame = requestAnimationFrame(() => {
+      setPastHero(scrollY.get() > threshold);
+    });
     const unsubscribe = scrollY.on("change", (latest) => {
       setPastHero(latest > threshold);
     });
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("resize", handleResize);
       unsubscribe();
     };
